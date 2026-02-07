@@ -1,0 +1,45 @@
+# Blackbox Model Explanation Configuration
+# =========================================
+
+# Explanation method to use: "shap", "lime", "pdp", or "morris"
+method: "shap"
+
+# SHAP-specific settings
+shap:
+  # Number of samples for KernelSHAP approximation (higher = more accurate but slower)
+  nsamples: "auto"
+
+# LIME-specific settings
+lime:
+  # Number of perturbed samples to generate per instance
+  num_samples: 5000
+  # Number of top features to include in the explanation
+  num_features: 10
+
+# Partial Dependence settings
+pdp:
+  # Number of grid points along each feature axis
+  num_points: 10
+  # Coefficient for standard deviation bands (1.0 = 1 std)
+  std_coef: 1.0
+
+# Morris Sensitivity settings
+morris:
+  # Number of trajectories for Morris sampling
+  N: 1000
+  # Number of levels for the sampling grid
+  num_levels: 4
+
+# Visualization settings
+visualization:
+  # Output directory for saved explanations
+  output_dir: "outputs"
+  # Whether to open the visualization in a browser
+  open_browser: false
+
+# Data settings
+data:
+  # Number of background/reference samples to use (null = use all)
+  num_background_samples: null
+  # Random seed for reproducibility
+  random_seed: 42
